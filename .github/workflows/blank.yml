@@ -1,0 +1,277 @@
+# This is a basic workflow to help you get started with Acti// بيانات الألعاب — بدلهم باللي بغيت
+const GAMES = [
+  {
+    id: 'g1',
+    title: 'Free Fire',
+    genre: 'battle-royale',
+    thumb: 'images/freefire.jpg',
+    desc: 'لعبة باتل رويال سريعة ومسلية — جرب وضعيات اللعب والمباريات السريعة.',
+    playLink: '#'
+  },
+  {
+    id: 'g2',
+    title: 'PUBG Mobile',
+    genre: 'battle-royale',
+    thumb: 'images/pubg.jpg',
+    desc: 'باتل رويال كلاسيكية مع خرائط وخرائط تنافسية.',
+    playLink: '#'
+  },
+  {
+    id: 'g3',
+    title: 'Call of Duty Mobile',
+    genre: 'fps',
+    thumb: 'images/codm.jpg',
+    desc: 'FPS احترافي مع طور زي multiplayer و battle royale.',
+    playLink: '#'
+  },
+  {
+    id: 'g4',
+    title: 'Fortnite',
+    genre: 'battle-royale',
+    thumb: 'images/fortnite.jpg',
+    desc: 'لعبة بناء ومعارك مع أسلوب فريد.',
+    playLink: '#'
+  }
+];
+
+// DOM
+const grid = document.getElementById('games-grid');
+const search = document.getElementById('search');
+const filter = document.getElementById('filter');
+const modal = document.getElementById('game-modal');
+const modalContent = document.getElementById('modal-content');
+const yearSpan = document.getElementById('year');
+
+// عرض السنة فالفوتر
+if(yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+// خلق البطاقات
+function renderGames(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<p>ماكاين حتى لعبة مطابقة.</p>';
+    return;
+  }
+  list.forEach(g=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${g.thumb}" alt="${g.title}" />
+      <h4>${g.title}</h4>
+      <p>${g.desc}</p>
+      <div class="actions">
+        <button class="btn" data-id="${g.id}">عرض</button>
+        <a class="btn" href="${g.playLink}">لعب / رابط</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  // أضف event للعرض
+  document.querySelectorAll('.card .btn[data-id]').forEach(b=>{
+    b.addEventListener('click', e=>{
+      const id = e.currentTarget.dataset.id;
+      openModal(GAMES.find(x=>x.id===id));
+    });
+  });
+}
+
+// فلترة + بحث
+function filterAndSearch(){
+  const q = search.value.trim().toLowerCase();
+  const f = filter.value;
+  const res = GAMES.filter(g=>{
+    const matchesQ = g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
+    const matchesF = (f === 'all') ? true : (g.genre === f);
+    return matchesQ && matchesF;
+  });
+  renderGames(res);
+}
+
+// مودال
+function openModal(game){
+  modalContent.innerHTML = `
+    <h2>${game.title}</h2>
+    <img src="${game.thumb}" alt="${game.title}" style="width:100%;max-height:300px;object-fit:cover;border-radius:8px" />
+    <p style="color:#9aa4b2">${game.desc}</p>
+    <p>النوع: ${game.genre}</p>
+    <div style="margin-top:12px"><a class="btn" href="${game.playLink}">لعب / رابط</a></div>
+  `;
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden','false');
+}
+
+function closeModal(){
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+}
+
+// init
+renderGames(GAMES);
+
+// events
+search.addEventListener('input', filterAndSearch);
+filter.addEventListener('change', filterAndSearch);
+modal.querySelector('.modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+// menu small screens
+document.querySelector('.menu-btn').addEventListener('click', ()=>{
+  const nav = document.querySelector('.nav');
+  nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+});// بيانات الألعاب — بدلهم باللي بغيت
+const GAMES = [
+  {
+    id: 'g1',
+    title: 'Free Fire',
+    genre: 'battle-royale',
+    thumb: 'images/freefire.jpg',
+    desc: 'لعبة باتل رويال سريعة ومسلية — جرب وضعيات اللعب والمباريات السريعة.',
+    playLink: '#'
+  },
+  {
+    id: 'g2',
+    title: 'PUBG Mobile',
+    genre: 'battle-royale',
+    thumb: 'images/pubg.jpg',
+    desc: 'باتل رويال كلاسيكية مع خرائط وخرائط تنافسية.',
+    playLink: '#'
+  },
+  {
+    id: 'g3',
+    title: 'Call of Duty Mobile',
+    genre: 'fps',
+    thumb: 'images/codm.jpg',
+    desc: 'FPS احترافي مع طور زي multiplayer و battle royale.',
+    playLink: '#'
+  },
+  {
+    id: 'g4',
+    title: 'Fortnite',
+    genre: 'battle-royale',
+    thumb: 'images/fortnite.jpg',
+    desc: 'لعبة بناء ومعارك مع أسلوب فريد.',
+    playLink: '#'
+  }
+];
+
+// DOM
+const grid = document.getElementById('games-grid');
+const search = document.getElementById('search');
+const filter = document.getElementById('filter');
+const modal = document.getElementById('game-modal');
+const modalContent = document.getElementById('modal-content');
+const yearSpan = document.getElementById('year');
+
+// عرض السنة فالفوتر
+if(yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+// خلق البطاقات
+function renderGames(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<p>ماكاين حتى لعبة مطابقة.</p>';
+    return;
+  }
+  list.forEach(g=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${g.thumb}" alt="${g.title}" />
+      <h4>${g.title}</h4>
+      <p>${g.desc}</p>
+      <div class="actions">
+        <button class="btn" data-id="${g.id}">عرض</button>
+        <a class="btn" href="${g.playLink}">لعب / رابط</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  // أضف event للعرض
+  document.querySelectorAll('.card .btn[data-id]').forEach(b=>{
+    b.addEventListener('click', e=>{
+      const id = e.currentTarget.dataset.id;
+      openModal(GAMES.find(x=>x.id===id));
+    });
+  });
+}
+
+// فلترة + بحث
+function filterAndSearch(){
+  const q = search.value.trim().toLowerCase();
+  const f = filter.value;
+  const res = GAMES.filter(g=>{
+    const matchesQ = g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
+    const matchesF = (f === 'all') ? true : (g.genre === f);
+    return matchesQ && matchesF;
+  });
+  renderGames(res);
+}
+
+// مودال
+function openModal(game){
+  modalContent.innerHTML = `
+    <h2>${game.title}</h2>
+    <img src="${game.thumb}" alt="${game.title}" style="width:100%;max-height:300px;object-fit:cover;border-radius:8px" />
+    <p style="color:#9aa4b2">${game.desc}</p>
+    <p>النوع: ${game.genre}</p>
+    <div style="margin-top:12px"><a class="btn" href="${game.playLink}">لعب / رابط</a></div>
+  `;
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden','false');
+}
+
+function closeModal(){
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+}
+
+// init
+renderGames(GAMES);
+
+// events
+search.addEventListener('input', filterAndSearch);
+filter.addEventListener('change', filterAndSearch);
+modal.querySelector('.modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+// menu small screens
+document.querySelector('.menu-btn').addEventListener('click', ()=>{
+  const nav = document.querySelector('.nav');
+  nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+});card.innerHTML
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
